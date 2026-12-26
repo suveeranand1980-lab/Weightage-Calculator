@@ -18,6 +18,7 @@ jobs:
         run: |
           unzip -o WeightageCalculator.zip
           cd WeightageCalculator
+          sed -i 's/^requirements = python3,/requirements = python3==3.10.12,hostpython3==3.10.12,/' buildozer.spec
           buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
